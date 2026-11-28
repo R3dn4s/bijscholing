@@ -1,0 +1,14 @@
+# Scans uit het leerboek en handgeschreven notities: auteursrecht, niet publiceren
+*.pdf
+
+# Werknotities van de bijscholing (persoonlijk, niet voor de website)
+MISSION.md
+NOTES.md
+RESOURCES.md
+learning-records/
+
+# Lokale instellingen van Claude Code
+.claude/
+
+# macOS
+.DS_Store

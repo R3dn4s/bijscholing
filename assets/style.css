@@ -1,0 +1,308 @@
+/* Gedeelde stijl voor alle lessen en referentiebladen.
+   Tufte-geïnspireerd: rustige serif, smalle tekstkolom, kantlijnnotities, print-vriendelijk. */
+
+:root {
+  --ink: #1d1d1b;
+  --ink-soft: #55534e;
+  --paper: #fffdf8;
+  --rule: #ddd8cc;
+  --accent: #2f6f8f;      /* blauw zoals de koppen in het boek */
+  --accent-soft: #e6f0f4;
+  --fg: #b5462e;          /* functionele groep: rood zoals de omcirkelingen in het boek */
+  --fg-soft: #fbe9e4;
+  --chain: #5b7f2a;       /* hoofdketen / alkylgroep: groen */
+  --chain-soft: #eef4e2;
+  --ok: #2e7d32;
+  --ok-soft: #e8f5e9;
+  --bad: #c62828;
+  --bad-soft: #fdecea;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 19px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+/* Tekstkolom links, kantlijn rechts op brede schermen */
+main > * { max-width: 680px; }
+main > .wide { max-width: 100%; }
+
+h1, h2, h3 { font-weight: 400; line-height: 1.2; }
+h1 { font-size: 2.2rem; margin: 0.2rem 0 0.4rem; }
+h2 { font-size: 1.45rem; margin: 2.8rem 0 0.6rem; font-style: italic; }
+h3 { font-size: 1.1rem; margin: 1.8rem 0 0.4rem; font-family: var(--sans); font-weight: 600; letter-spacing: 0.01em; }
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin: 0;
+}
+.subtitle { font-size: 1.15rem; color: var(--ink-soft); font-style: italic; margin-top: 0; }
+
+p, li { hyphens: auto; }
+a { color: var(--accent); text-underline-offset: 2px; }
+strong { font-weight: 600; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+/* Kantlijnnotities */
+.side {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--rule);
+  padding-left: 0.8rem;
+  margin: 0.6rem 0 1rem;
+}
+@media (min-width: 1100px) {
+  /* main = 680px tekst + 60px marge + 300px kantlijn (+ padding) */
+  .side {
+    float: right;
+    clear: right;
+    width: 300px;
+    margin-right: 0;
+    margin-top: 0.2rem;
+  }
+  main > .wide { clear: right; }
+}
+
+/* Blokken */
+.box {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin: 1.4rem 0;
+  background: #fff;
+}
+.box > :first-child { margin-top: 0; }
+.box > :last-child { margin-bottom: 0; }
+.box-label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin: 0 0 0.4rem;
+}
+.box.tip { background: var(--accent-soft); border-color: #c9dde6; }
+.box.warn { background: var(--fg-soft); border-color: #f0c9bd; }
+.box.win { background: var(--chain-soft); border-color: #cfe0b4; }
+
+/* Formules */
+.f {
+  font-family: var(--sans);
+  white-space: nowrap;
+  font-size: 0.95em;
+}
+.f sub { font-size: 0.72em; }
+.fg { background: var(--fg-soft); color: var(--fg); border-radius: 3px; padding: 0 2px; font-weight: 600; }
+.ch { background: var(--chain-soft); color: var(--chain); border-radius: 3px; padding: 0 2px; }
+
+/* Tabellen */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+  margin: 1rem 0 1.5rem;
+}
+th {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: left;
+  color: var(--ink-soft);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 0.35rem 0.6rem 0.35rem 0;
+}
+td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  vertical-align: top;
+}
+td:first-child { font-weight: 600; }
+
+/* Stappenplan */
+ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.6rem;
+  margin: 0.7rem 0;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0.05rem;
+  width: 1.8rem; height: 1.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Navigatie tussen lessen */
+nav.course {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  margin-top: 3rem;
+}
+nav.top { font-family: var(--sans); font-size: 0.78rem; margin-bottom: 2rem; }
+
+.source {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* Quiz-component (assets/quiz.js) */
+.quiz { margin: 1.5rem 0 2rem; font-family: var(--sans); font-size: 0.95rem; }
+.quiz .q {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+  padding: 1rem 1.1rem;
+  margin: 0.9rem 0;
+}
+.quiz .q-num { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.quiz .q-prompt { margin: 0.3rem 0 0.8rem; font-size: 1.02rem; line-height: 1.5; }
+.quiz .q-prompt .f { font-size: 1.1rem; }
+.quiz .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem; }
+.quiz button.opt, .quiz button.go, .quiz button.again {
+  font: inherit;
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+.quiz button.opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.quiz button.opt:disabled { cursor: default; }
+.quiz button.opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+.quiz button.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.quiz .input-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.quiz input[type="text"] {
+  font: inherit;
+  flex: 1 1 220px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.quiz input.correct { border-color: var(--ok); background: var(--ok-soft); }
+.quiz input.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.quiz button.go, .quiz button.again { background: var(--accent); color: #fff; border-color: var(--accent); text-align: center; }
+.quiz .fb { margin-top: 0.7rem; font-size: 0.9rem; line-height: 1.5; display: none; }
+.quiz .fb.show { display: block; }
+.quiz .fb .verdict { font-weight: 700; }
+.quiz .fb.ok .verdict { color: var(--ok); }
+.quiz .fb.no .verdict { color: var(--bad); }
+.quiz .score {
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  background: var(--accent-soft);
+  display: none;
+}
+.quiz .score.show { display: block; }
+
+@media print {
+  html { font-size: 11pt; }
+  body { background: #fff; }
+  main { padding: 0; max-width: none; }
+  main > * { max-width: none; }
+  .side { float: none; width: auto; margin: 0.4rem 0; }
+  nav, .quiz, .no-print { display: none !important; }
+  h2 { break-after: avoid; }
+  table, .box { break-inside: avoid; }
+  a { color: var(--ink); text-decoration: none; }
+}
+
+/* Structuurformules (assets/structuur.js) */
+.sf { margin: 0.8rem 0 1rem; overflow-x: auto; }
+.sf-grid {
+  display: inline-grid;
+  align-items: stretch;
+  justify-items: stretch;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1;
+}
+.sf-small .sf-grid { font-size: 0.9rem; }
+.sf-c { position: relative; min-width: 0.4em; min-height: 0.5em; }
+.sf-atom { display: flex; align-items: center; justify-content: center; padding: 0.28em 0.18em; }
+.sf-a { position: relative; padding: 0 0.12em; white-space: nowrap; }
+.sf-a sub { font-size: 0.7em; }
+.sf-a .chiral { color: var(--fg); font-weight: 700; }
+.sf-bond { min-width: 1.1em; min-height: 0.9em; }
+.sf-bond::before, .sf-bond::after { content: ""; position: absolute; background: currentColor; }
+.b-h::before { left: 0; right: 0; top: 50%; height: 1.4px; }
+.b-h2::before { left: 0; right: 0; top: calc(50% - 3px); height: 1.4px; }
+.b-h2::after { left: 0; right: 0; top: calc(50% + 2px); height: 1.4px; }
+.b-h3::before { left: 0; right: 0; top: calc(50% - 4px); height: 1.4px; box-shadow: 0 4px 0 currentColor; }
+.b-h3::after { left: 0; right: 0; top: calc(50% + 4px); height: 1.4px; }
+.b-v::before { top: 0; bottom: 0; left: 50%; width: 1.4px; }
+.b-v2::before { top: 0; bottom: 0; left: calc(50% - 3px); width: 1.4px; }
+.b-v2::after { top: 0; bottom: 0; left: calc(50% + 2px); width: 1.4px; }
+.b-up, .b-down { min-width: 1em; min-height: 1em; }
+.b-up::before, .b-down::before { inset: 0; background: none; }
+.b-up { background: linear-gradient(to bottom right, transparent calc(50% - 0.8px), currentColor calc(50% - 0.8px), currentColor calc(50% + 0.8px), transparent calc(50% + 0.8px)); }
+.b-down { background: linear-gradient(to top right, transparent calc(50% - 0.8px), currentColor calc(50% - 0.8px), currentColor calc(50% + 0.8px), transparent calc(50% + 0.8px)); }
+.lp { position: absolute; background: currentColor; display: block; }
+.lp-t { top: -0.18em; left: 50%; width: 0.6em; height: 1.4px; transform: translateX(-50%); }
+.lp-b { bottom: -0.2em; left: 50%; width: 0.6em; height: 1.4px; transform: translateX(-50%); }
+.lp-l { left: -0.08em; top: 50%; height: 0.6em; width: 1.4px; transform: translateY(-50%); }
+.lp-r { right: -0.08em; top: 50%; height: 0.6em; width: 1.4px; transform: translateY(-50%); }
+.sf-mark { color: var(--fg); }
+.sf-mark .sf-a { font-weight: 600; }
+
+/* Stappen naast elkaar */
+.stepgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem 1.4rem; margin: 1rem 0; }
+.stepgrid figure { margin: 0; border-top: 1px solid var(--rule); padding-top: 0.4rem; }
+.stepgrid figcaption { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-soft); }
+
+/* Quiz: zelf nakijken (type "reveal") */
+.quiz .reveal-sol { margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed var(--rule); display: none; }
+.quiz .reveal-sol.show { display: block; }
+.quiz .self { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.quiz .self button { font: inherit; border-radius: 6px; padding: 0.45rem 0.8rem; cursor: pointer; border: 1px solid var(--rule); background: var(--paper); }
+.quiz .self button.yes { border-color: var(--ok); }
+.quiz .self button.no { border-color: var(--bad); }
+.quiz .self button:disabled { opacity: 0.5; cursor: default; }
+
+/* Smalle schermen (gsm): tabellen scrollen binnen zichzelf i.p.v. de hele pagina */
+@media (max-width: 700px) {
+  html { font-size: 17px; }
+  table { display: block; overflow-x: auto; }
+}
+.quiz .score table.topics { display: table; margin: 0.8rem 0; background: #fff; }
+.quiz .score table.topics td:first-child { font-weight: 400; }
